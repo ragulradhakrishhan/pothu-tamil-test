@@ -1,5 +1,5 @@
 // வரி வடிவம்: சொல்|பொருள்  (* = மஞ்சள் குறி, # = வகுப்பு)
-(window.TESTS=window.TESTS||[]).push({id:'sol-porul',name:'சொல்லும் பொருளும்',raw:`
+(window.TESTS=window.TESTS||[]).push({id:'sol-porul',topic:'u2t3',name:'சொல்லும் பொருளும்',raw:`
 #6
 *நிருமித்த|உருவாக்கிய
 *விளைவு|வளர்ச்சி

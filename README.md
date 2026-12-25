@@ -1,3 +1,3 @@
-# பொதுத்தமிழ் தேர்வு
+# பொதுத் தமிழ் தேர்வுக் களம்
 
-Tamil vocabulary test series. New test: add data/<id>.js and one script tag in index.html.
+New set: add data/<id>.js with its syllabus topic id and one script tag in index.html.
