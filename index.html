@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>பொதுத்தமிழ் தேர்வு</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ff;--card:#fff;--fg:#1d1747;--mute:#66618a;--line:#e1ddf7;--a:#5b3df5;--b:#e0338a;--ok:#0b8a4a;--no:#d42f2f}
+@media(prefers-color-scheme:dark){:root{--bg:#120f24;--card:#1d1938;--fg:#efedff;--mute:#aaa4d0;--line:#332d5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Noto Sans Tamil",system-ui,sans-serif}
+header{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;padding:18px 16px;cursor:pointer}
+header div{max-width:640px;margin:auto}
+header b{display:block;font-size:1.45rem;font-weight:800}
+main{max-width:640px;margin:auto;padding:16px}
+h2{font-size:1.05rem;margin:24px 0 8px}
+.m{color:var(--mute);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+button,input{font:inherit;border:0;border-radius:14px;padding:12px 14px}
+button{cursor:pointer;color:#fff;font-weight:600;background:var(--a)}
+input{width:100%;background:var(--card);color:var(--fg);border:2px solid var(--line);margin-bottom:10px}
+.tile{text-align:left;min-height:76px}
+.tile small{display:block;font-weight:400;opacity:.9}
+.c0{background:#5b3df5}.c1{background:#c0267a}.c2{background:#0a7c86}.c3{background:#b45309}
+.q{background:var(--card);border-radius:18px;padding:22px;text-align:center;margin:12px 0;box-shadow:0 6px 24px #3a22a522}
+.q strong{display:block;font-size:2rem;font-weight:800;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;overflow-wrap:anywhere}
+.opt:disabled{cursor:default;color:#fff}
+.opt.dim{opacity:.55}
+.opt.ok{background:var(--ok);animation:blink .3s ease-in-out 3}
+.opt.no{background:var(--no)}
+@keyframes blink{50%{opacity:.15;transform:scale(1.04);box-shadow:0 0 22px #22e584}}
+.fb{margin-top:14px;font-weight:600;text-align:center;min-height:3.2em}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
+.row{display:flex;justify-content:space-between;gap:10px;background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.row span:first-child{min-width:0;overflow-wrap:anywhere}
+.row b{white-space:nowrap;color:var(--a)}
+@media(prefers-color-scheme:dark){.row b{color:#b3a4ff}}
+</style>
+</head>
+<body>
+<header id="top"><div><b>பொதுத்தமிழ் தேர்வு</b>Test series</div></header>
+<main id="app"></main>
+<script src="config.js"></script>
+<script src="data/sol-porul.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
