@@ -59,7 +59,7 @@ document.querySelector('header a').onclick=()=>{if(quiz)route()};
 function start(set,rows,key){quiz={set,key,q:shuf(rows.slice()),i:0,score:0,wrong:[]};ask()}
 function ask(){run++;app.textContent='';scrollTo(0,0);const me=run,z=quiz,r=z.q[z.i];
  const bar=el('div',null,'bar'),fill=el('i');fill.style.width=z.i/z.q.length*100+'%';bar.append(fill);
- const card=el('div',null,'q');card.append(el('strong',r.w),el('div',r.wrong.length?'சரியான விடை எது?':'பொருள் என்ன?','m'));
+ const card=el('div',null,'q');card.append(el('strong',r.w,r.w.length>30?'long':''),el('div',z.set.ask||(r.wrong.length?'சரியான விடை எது?':'பொருள் என்ன?'),'m'));
  app.append(bar,el('div',`${z.key} · கேள்வி ${z.i+1} / ${z.q.length} · சரி ${z.score}`,'m'),card);
  let others=r.wrong;
  if(!others.length){const valid=new Set(z.set.rows.filter(x=>x.w==r.w).map(x=>x.a));others=shuf([...new Set(z.set.rows.map(x=>x.a))].filter(a=>!valid.has(a))).slice(0,3)}
