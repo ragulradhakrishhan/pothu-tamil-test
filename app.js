@@ -8,7 +8,7 @@ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const topics={};
 SYLLABUS.forEach(u=>{let n=0;u.list=u.groups.map(([g,names])=>[g,names.map(name=>topics['u'+u.n+'t'+ ++n]={id:'u'+u.n+'t'+n,n,name,unit:u,sets:[]})])});
 /* data line: question|answer  or  question|answer|wrong|wrong|wrong ; "#6" starts class 6 */
-window.TESTS.forEach(t=>{let c=0;const rows=[];t.raw.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){c=+l.slice(1);return}const [w,a,...wrong]=l.split('|');rows.push({w:w.replace(/^\*/,''),a,wrong,c})});topics[t.topic].sets.push({...t,rows})});
+window.TESTS.forEach(t=>{let c=0;const rows=[];t.raw.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){c=l.slice(1);return}const [w,a,...wrong]=l.split('|');rows.push({w:w.replace(/^\*/,''),a,wrong,c})});topics[t.topic].sets.push({...t,rows})});
 const count=list=>list.reduce((n,t)=>n+t.sets.reduce((s,x)=>s+x.rows.length,0),0);
 
 let queue=read('queue',[]),marks=read('marks',[]),online=true,run=0,quiz=null;
