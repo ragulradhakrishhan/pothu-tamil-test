@@ -30,8 +30,14 @@ function history(list){if(!list.length){app.append(el('div','இன்னும�
   l.append(el('div',new Date(r.created_at).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),'m'));
   d.append(l,el('b',r.score+' / '+r.total));app.append(d)})}
 
+const BOOKS={new:'புதிய பள்ளிப் புத்தகத்தில் உள்ளவை',old:'பழைய பள்ளிப் புத்தகத்தில் உள்ளவை'};
+const bookSets=k=>Object.values(topics).flatMap(t=>t.sets.filter(s=>s.book==k));
+function bookPage(k){crumb(['முகப்பு','#']);const b=el('div',null,'band u'+(k=='new'?1:4));b.append(el('h1',BOOKS[k]));app.append(b);grids(bookSets(k),1)}
+
 function home(){const m=all(),sum=m.reduce((a,r)=>a+r.score,0),tot=m.reduce((a,r)=>a+r.total,0);
  const s=el('div',null,'stats');[['எழுதிய தேர்வுகள்',m.length],['சராசரி',tot?Math.round(sum/tot*100)+'%':'-'],['கேள்விகள்',count(Object.values(topics))]].forEach(([k,v])=>{const d=el('div');d.append(el('b',v),el('span',k,'m'));s.append(d)});app.append(s);
+ const books=Object.keys(BOOKS).filter(k=>bookSets(k).length);
+ if(books.length){app.append(el('h2','பள்ளிப் புத்தகங்கள்'));books.forEach((k,i)=>app.append(link('#'+k,i+1,BOOKS[k],bookSets(k).reduce((n,s)=>n+s.rows.length,0)+' கேள்விகள்',k=='new'?'u1 book':'u4 book')))}
  app.append(el('h2','பாடத்திட்டம்'));
  SYLLABUS.forEach(u=>{const n=count(u.list.flatMap(g=>g[1]));app.append(link('#u'+u.n,u.n,u.name,'தேர்வில் '+u.q+' கேள்விகள் · '+(n?n+' பயிற்சிக் கேள்விகள்':'கேள்விகள் இன்னும் சேர்க்கப்படவில்லை'),'u'+u.n+(n?'':' empty')))});
  app.append(el('h2','சமீபத்திய மதிப்பெண்கள்'));
@@ -43,8 +49,10 @@ function unit(u){crumb(['முகப்பு','#']);const b=el('div',null,'ban
 
 function topic(t){const u=t.unit;crumb(['முகப்பு','#'],['அலகு '+u.n,'#u'+u.n]);const b=el('div',null,'band u'+u.n);b.append(el('h1',t.name));app.append(b);
  if(!t.sets.length){app.append(el('h2','கேள்விகள் இன்னும் சேர்க்கப்படவில்லை'));return}
- const best={};all().forEach(r=>{best[r.test]=Math.max(best[r.test]||0,Math.round(r.score/r.total*100))});
- t.sets.forEach(set=>{const grid=(title,items)=>{app.append(el('h2',title));const g=el('div',null,'grid');items.forEach(([name,rows])=>{const key=set.name+' · '+name,x=el('button',name,'tile u'+u.n);x.append(el('small',rows.length+' கேள்விகள்'),el('small',key in best?'சிறந்த மதிப்பெண் '+best[key]+'%':'எழுதவில்லை'));x.onclick=()=>start(set,rows,key);g.append(x)});app.append(g)};
+ grids(t.sets,u.n)}
+
+function grids(sets,un){ const best={};all().forEach(r=>{best[r.test]=Math.max(best[r.test]||0,Math.round(r.score/r.total*100))});
+ sets.forEach(set=>{const grid=(title,items)=>{app.append(el('h2',title));const g=el('div',null,'grid');items.forEach(([name,rows])=>{const key=set.name+' · '+name,x=el('button',name,'tile u'+un);x.append(el('small',rows.length+' கேள்விகள்'),el('small',key in best?'சிறந்த மதிப்பெண் '+best[key]+'%':'எழுதவில்லை'));x.onclick=()=>start(set,rows,key);g.append(x)});app.append(g)};
   const parts=[];for(let s=0;s<set.rows.length;s+=50)parts.push(set.rows.slice(s,s+50));
   if(parts.length>1&&parts.at(-1).length<25){const x=parts.pop();parts.push(parts.pop().concat(x))}
   grid(set.name,parts.map((p,i)=>['Test '+(i+1),p]));
@@ -52,7 +60,7 @@ function topic(t){const u=t.unit;crumb(['முகப்பு','#'],['அலக
   if(classes.length)grid('வகுப்பு வாரியாக',classes.map(c=>[c+'-ஆம் வகுப்பு',set.rows.filter(r=>r.c==c)]))})}
 
 function route(){run++;quiz=null;app.textContent='';const h=location.hash.slice(1),u=SYLLABUS.find(x=>'u'+x.n==h);
- if(topics[h])topic(topics[h]);else if(u)unit(u);else home()}
+ if(BOOKS[h])bookPage(h);else if(topics[h])topic(topics[h]);else if(u)unit(u);else home()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 document.querySelector('header a').onclick=()=>{if(quiz)route()};
 

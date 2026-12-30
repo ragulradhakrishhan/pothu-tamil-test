@@ -50,3 +50,4 @@ button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10
 .row span{min-width:0;overflow-wrap:anywhere}
 .row b{white-space:nowrap}
 .go{width:100%;margin-top:10px;background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.item.book{border:2px solid var(--u);padding:18px 14px;font-size:1.05rem}
